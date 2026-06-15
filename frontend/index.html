@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Tareas Responsivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="view-login" class="card">
+            <h2>Iniciar Sesión</h2>
+            <div class="form-group">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button class="btn btn-success" onclick="ejecutarLogin()">Entrar</button>
+            </div>
+            <div class="switch-link">
+                <a onclick="cambiarVista('registro')">Regístrate aquí</a>
+            </div>
+        </div>
+
+        <div id="view-registro" class="card hidden">
+            <h2>Registro de Usuario</h2>
+            <div class="form-group">
+                <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+                <input type="password" id="reg-password" placeholder="Contraseña" required>
+                <button class="btn btn-primary" onclick="ejecutarRegistro()">Registrarse</button>
+            </div>
+            <div class="switch-link">
+                <a onclick="cambiarVista('login')">Inicia sesión</a>
+            </div>
+        </div>
+
+        <div id="view-dashboard" class="card hidden">
+            <h2>Mis Tareas</h2>
+            
+            
+            <div class="task-form">
+                <input type="text" id="nueva-tarea" placeholder="¿Qué tienes pendiente hoy?">
+                <button class="btn btn-success" onclick="agregarTarea()">Añadir</button>
+            </div>
+
+            <div id="lista-tareas" class="task-list"></div>
+            
+            <button class="btn btn-secondary btn-block" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

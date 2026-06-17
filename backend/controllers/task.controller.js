@@ -2,7 +2,6 @@ const conexion = require("../config/db");
 
 const taskController = {
     obtenerTareas: (req, res) => {
-        // Obtenemos el ID de forma segura desde el token decodificado en el middleware
         const id_usuario = req.user.id; 
         const query = "SELECT * FROM tareas WHERE id_usuario = ?";
 
@@ -14,7 +13,7 @@ const taskController = {
 
     crearTarea: (req, res) => {
         const { titulo } = req.body;
-        const id_usuario = req.user.id; // ID seguro desde el token
+        const id_usuario = req.user.id;
         
         const query = "INSERT INTO tareas (titulo, id_usuario) VALUES (?, ?)";
         conexion.query(query, [titulo, id_usuario], (error, resultado) => {

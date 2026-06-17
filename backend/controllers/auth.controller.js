@@ -37,16 +37,15 @@ const authController = {
             bcrypt.compare(contrasena, usuario.contrasena, (err, valido) => {
                 if (err || !valido) return res.status(400).json({ error: "Contraseña incorrecta" });
 
-                // ¡AQUÍ ESTÁ EL CAMBIO PRINCIPAL!: Creamos el Token con el ID y correo del usuario
                 const token = jwt.sign(
                     { id: usuario.id, correo: usuario.correo },
                     process.env.JWT_SECRET,
-                    { expiresIn: '2h' } // El token expira en 2 horas por seguridad
+                    { expiresIn: '2h' } 
                 );
 
                 res.json({ 
                     mensaje: "Login correcto", 
-                    token: token, // Enviamos el token al frontend
+                    token: token,
                     usuario: { correo: usuario.correo } 
                 });
             });
